@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+
+  # ----------------------------------------------------
+  # Serviço PostgreSQL
+  # ----------------------------------------------------
+  postgres:
+    image: postgres:16.2-alpine
+    container_name: postgres
+    restart: always
+    environment:
+      - POSTGRES_USER=aluno
+      - POSTGRES_PASSWORD=aluno
+      - POSTGRES_DB=mydatabase
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - pg-network
+
+  # ----------------------------------------------------
+  # Serviço pgAdmin
+  # ----------------------------------------------------
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin
+    restart: always
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=leoeliel13@gmail.com
+      - PGADMIN_DEFAULT_PASSWORD=aluno
+    ports:
+      - "8080:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    networks:
+      - pg-network
+    depends_on:
+      - postgres
+
+  # ----------------------------------------------------
+  # Serviço Aplicação Flask (o seu Controller)
+  # ----------------------------------------------------
+  app:
+    build: . # Constrói a partir do Dockerfile neste diretório
+    container_name: flask_app
+    restart: always
+    environment:
+      # O host do DB é o nome do serviço 'postgres' na rede Docker
+      - DB_HOST=postgres
+      - FLASK_APP=app.py
+      - FLASK_ENV=development
+    ports:
+      - "5000:5000" # Mapeia a porta da aplicação
+    volumes:
+      - .:/app # Monta o volume para desenvolvimento (mudanças em tempo real)
+    networks:
+      - pg-network
+    depends_on:
+      - postgres # Garante que o DB inicie antes da aplicação
+      # Comando para iniciar o servidor Flask no host 0.0.0.0
+    command: ["flask", "run", "--host", "0.0.0.0"]
+
+networks:
+  pg-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  pgadmin_data:

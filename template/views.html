@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes de {{ view_name }}</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background-color: #f4f7f9; color: #333; padding-top: 30px; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+        h1 { color: #0056b3; margin-bottom: 20px; }
+        h2 { color: #555; margin-bottom: 30px; font-size: 1.2em; border-bottom: 1px dashed #eee; padding-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #007bff; color: white; font-weight: bold; text-transform: capitalize; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        tr:hover { background-color: #eef; }
+        .back-link { display: block; margin-top: 30px; color: #007bff; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Exibe o nome da view formatado -->
+        <h1>Detalhes da View</h1>
+        <h2>{{ view_name | replace('v_', '') | replace('_', ' ') | upper }} (<code>{{ view_name }}</code>)</h2>
+
+        {% if headers and data %}
+        <table>
+            <thead>
+                <tr>
+                    <!-- Itera sobre os cabeçalhos (nomes das colunas) -->
+                    {% for header in headers %}
+                    <th>{{ header }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Itera sobre as linhas de dados -->
+                {% for row in data %}
+                <tr>
+                    <!-- Itera sobre os valores de cada linha, usando o nome da coluna (chave) -->
+                    {% for header in headers %}
+                    <td>{{ row[header] }}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>Nenhum dado encontrado para esta view ou o nome da view está incorreto.</p>
+        {% endif %}
+
+        <a href="./index.html" class="button-link">Voltar HomePage</a>
+    </div>
+</body>
+</html>

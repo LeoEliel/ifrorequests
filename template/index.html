@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Template Controller</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background-color: #f4f7f9; color: #333; text-align: center; padding-top: 50px; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+        h1 { color: #0056b3; margin-bottom: 20px; }
+        .button-link {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: background-color 0.3s, transform 0.2s;
+            margin-top: 30px;
+        }
+        .button-link:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Aplicação Modelo MTC (Flask + PostgreSQL Views)</h1>
+        <p>Este é o ponto de partida. Clique abaixo para explorar as views do banco de dados.</p>
+
+        <!-- Link para a lista de views (Rota /views no app.py) -->
+        <a href="./views.html" class="button-link">Ver Views</a>
+    </div>
+</body>
+</html>
