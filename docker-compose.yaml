@@ -16,7 +16,7 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - ./data:/pg_data_stage
     networks:
       - pg-network
 
@@ -40,6 +40,25 @@ services:
       - postgres
 
   # ----------------------------------------------------
+  # Serviço MongoDB
+  # ----------------------------------------------------
+  mongo:
+    image: mongo:latest
+    container_name: mongo
+    restart: always
+    environment:
+      # Exemplo de variáveis de ambiente do Mongo, ajuste conforme necessário
+      - MONGO_INITDB_ROOT_USERNAME=mongouser
+      - MONGO_INITDB_ROOT_PASSWORD=mongopass
+      - MONGO_INITDB_DATABASE=mongodatabase
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db # Volume para persistência dos dados
+    networks:
+      - pg-network # Adiciona à mesma rede para comunicação
+
+  # ----------------------------------------------------
   # Serviço Aplicação Flask (o seu Controller)
   # ----------------------------------------------------
   app:
@@ -49,6 +68,8 @@ services:
     environment:
       # O host do DB é o nome do serviço 'postgres' na rede Docker
       - DB_HOST=postgres
+      # Adicione a variável de ambiente para o host do Mongo, se necessário
+      - MONGO_HOST=mongo
       - FLASK_APP=app.py
       - FLASK_ENV=development
     ports:
@@ -59,7 +80,8 @@ services:
       - pg-network
     depends_on:
       - postgres # Garante que o DB inicie antes da aplicação
-      # Comando para iniciar o servidor Flask no host 0.0.0.0
+      - mongo # Garante que o Mongo inicie antes da aplicação
+    # Comando para iniciar o servidor Flask no host 0.0.0.0
     command: ["flask", "run", "--host", "0.0.0.0"]
 
 networks:
@@ -69,3 +91,4 @@ networks:
 volumes:
   postgres_data:
   pgadmin_data:
+  mongo_data: # Novo volume para persistência do MongoDB
