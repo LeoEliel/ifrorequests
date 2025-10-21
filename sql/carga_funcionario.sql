@@ -1,4 +1,4 @@
-/*BEGIN;
+BEGIN;
 
 CREATE TEMP TABLE IF NOT EXISTS temp_funcionario (
 	cpf char(11),
@@ -47,7 +47,7 @@ SELECT
 	t.status_funcionario
 FROM temp_funcionario t
 
-ON CONFLICT ON CONSTRAINT funcionario_unique_cpf DO UPDATE SET
+ON CONFLICT ON CONSTRAINT funcionario_cpf_key DO UPDATE SET
 
 	nome_completo	= EXCLUDED.nome_completo,
 	data_nascimento	= EXCLUDED.data_nascimento,
@@ -61,7 +61,7 @@ DROP TABLE temp_funcionario;
 
 SELECT * FROM funcionario;
 
-COMMIT;*/
+COMMIT;
 
 -- ATENÇÃO: Execute este script SOMENTE após confirmar que todos os CSVs
 -- estão no diretório mapeado './data' no seu host.
